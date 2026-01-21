@@ -1,0 +1,25 @@
+import streamlit as st
+import joblib
+import numpy as np
+
+# Load model and scaler
+model = joblib.load('model/breast_cancer_model.pkl')
+scaler = joblib.load('model/scaler.pkl')
+
+st.title("Breast Cancer Prediction System")
+st.write("Enter tumor features to predict diagnosis (Educational Purposes Only).")
+
+# Input fields for the 5 selected features
+f1 = st.number_input("Radius Mean", value=14.0)
+f2 = st.number_input("Texture Mean", value=19.0)
+f3 = st.number_input("Perimeter Mean", value=92.0)
+f4 = st.number_input("Area Mean", value=650.0)
+f5 = st.number_input("Smoothness Mean", value=0.1)
+
+if st.button("Predict"):
+    input_data = np.array([[f1, f2, f3, f4, f5]])
+    scaled_data = scaler.transform(input_data)
+    prediction = model.predict(scaled_data)
+    
+    result = "Malignant" if prediction[0] == 1 else "Benign"
+    st.subheader(f"The tumor is predicted to be: {result}")

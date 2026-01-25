@@ -2,9 +2,16 @@ import streamlit as st
 import joblib
 import numpy as np
 
+# Get the directory where app.py is located
+base_dir = os.path.dirname(os.path.abspath(__file__))
+
+# Construct the absolute paths to the model files
+model_path = os.path.join(base_dir, 'model', 'model/breast_cancer_model.pkl')
+scaler_path = os.path.join(base_dir, 'model', 'scaler.pkl')
+
 # Load model and scaler
-model = joblib.load('model/breast_cancer_model.pkl')
-scaler = joblib.load('model/scaler.pkl')
+model = joblib.load(model_path)
+scaler = joblib.load(scaler_path)
 
 st.title("Breast Cancer Prediction System")
 st.write("Enter tumor features to predict diagnosis (Educational Purposes Only).")
@@ -22,4 +29,5 @@ if st.button("Predict"):
     prediction = model.predict(scaled_data)
     
     result = "Malignant" if prediction[0] == 1 else "Benign"
+
     st.subheader(f"The tumor is predicted to be: {result}")

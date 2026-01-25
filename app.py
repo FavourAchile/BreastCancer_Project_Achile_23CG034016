@@ -1,6 +1,7 @@
 import streamlit as st
 import joblib
 import numpy as np
+import os
 
 # Get the directory where app.py is located
 base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -31,3 +32,4 @@ if st.button("Predict"):
     result = "Malignant" if prediction[0] == 1 else "Benign"
 
     st.subheader(f"The tumor is predicted to be: {result}")
+

@@ -3,9 +3,16 @@ import joblib
 import numpy as np
 import os
 
-# Load model and scaler
-model = joblib.load('model/breast_cancer_model.pkl')
-scaler = joblib.load('model/scaler.pkl')
+# This finds the exact folder where app.py is sitting
+base_dir = os.path.dirname(os.path.abspath(__file__))
+
+# This joins that folder with the model folder and file name
+model_path = os.path.join(base_dir, 'model', 'breast_cancer_model.pkl')
+scaler_path = os.path.join(base_dir, 'model', 'scaler.pkl')
+
+# Now load them using the full paths
+model = joblib.load(model_path)
+scaler = joblib.load(scaler_path)
 
 # Get the directory where app.py is located
 base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -36,5 +43,6 @@ if st.button("Predict"):
     result = "Malignant" if prediction[0] == 1 else "Benign"
 
     st.subheader(f"The tumor is predicted to be: {result}")
+
 
 
